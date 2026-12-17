@@ -1,0 +1,260 @@
+# ==============================================================================
+# MASTER PROGRAM CHARTER SPECIFICATION (v2.4)
+# Multi-Squad Alignment, Boundary Topologies & Governance Contract
+# ==============================================================================
+$schema: "https://schema.program-charter.io/v2.4/charter.schema.json"
+metadata:
+  program_id: "PRG-2026-GIRAFFE-01"
+  program_name: "Giraffe Program: Next-Gen Global Payment & Billing Platform"
+  classification: "Tier-1 Core Architecture"
+  status: "In Execution"
+  version: "2.4.0"
+  created_at: "2026-03-15T08:00:00Z"
+  last_updated: "2026-04-18T14:30:00Z"
+  lead_tpm: "Senior Technical Product Manager (Platform Architecture)"
+
+# ------------------------------------------------------------------------------
+# 1. EXECUTIVE ALIGNMENT & STRATEGIC NORTH STAR
+# ------------------------------------------------------------------------------
+strategic_alignment:
+  executive_sponsors:
+    - name: "Dr. Elena Rostova"
+      role: "SVP, Global Core Engineering"
+      accountability: "Technical Feasibility, Infrastructure Budget & Reliability Guardrails"
+    - name: "Marcus Vance"
+      role: "Chief Commercial Officer & VP Product"
+      accountability: "Commercial P&L, Market Expansion & Merchant SLAs"
+  
+  problem_statement: >
+    Legacy monolithic billing systems suffer from tight coupling across checkout, ledger,
+    and fraud domains. Cross-squad initiatives frequently stall due to undefined API ownership,
+    shadow dependencies, duplicate service boundaries, and unmanaged scope creep during international expansion.
+
+  vision: >
+    Architect and deploy a modular, multi-tenant global payment infrastructure where stream squads
+    integrate self-service payment features without blocking on core platform releases or creating ledger reconciliation drift.
+
+  key_results_okrs:
+    - kr_id: "KR-01"
+      metric: "Deployment Independence"
+      baseline: "Coupled Release Trains & Lock-ins"
+      target: "Autonomous Squad Releases"
+      confidence: "High (0.90)"
+    - kr_id: "KR-02"
+      metric: "Cross-Squad Dependencies"
+      baseline: "Informal Verbal Commitments"
+      target: "SLA-Backed Interface Agreements"
+      confidence: "High (0.90)"
+    - kr_id: "KR-03"
+      metric: "Database Write Ownership"
+      baseline: "Overlapping Shared DB Access"
+      target: "Strict Single-Writer Isolation"
+      confidence: "High (0.95)"
+    - kr_id: "KR-04"
+      metric: "Scope Management"
+      baseline: "Unchecked Scope Creep"
+      target: "Enforced Non-Goal Guardrails"
+      confidence: "High (0.90)"
+
+# ------------------------------------------------------------------------------
+# 2. NON-GOALS & SCOPE GUARDRAILS (THE ANTI-SCOPE CONTRACT)
+# ------------------------------------------------------------------------------
+scope_guardrails:
+  enforcement_policy: "Hard Block — Requires Executive Exception Review (EER) signed by both sponsors"
+  non_goals:
+    - id: "NG-01"
+      title: "Custom Crypto/Web3 Payment Rail Integration"
+      rationale: "Regulatory flux and low enterprise merchant demand; deferred to FY27 roadmap."
+      rejection_criteria: "Any PR/RFC adding direct blockchain node listeners or token settlement."
+      escalation_owner: "Payment Processing Squad Lead"
+    - id: "NG-02"
+      title: "In-House Card Machine (POS) Hardware Firmware Overhaul"
+      rationale: "Focus exclusively on cloud API gateway & virtual terminal abstraction layer."
+      rejection_criteria: "Any squad tasks requiring embedded C++ POS terminal flashing."
+      escalation_owner: "Checkout Experience Squad Lead"
+    - id: "NG-03"
+      title: "Direct B2B Invoice Factoring & Credit Line Underwriting"
+      rationale: "Third-party partner integrations will handle credit risk; out of core platform scope."
+      rejection_criteria: "Data models storing corporate underwriting liability records."
+      escalation_owner: "Fraud & Risk Squad Lead"
+    - id: "NG-04"
+      title: "Universal Cross-System Data Lake Re-architecture"
+      rationale: "Stream squads consume standardized Kafka topics; data lake modernization is owned by central Data Eng."
+      rejection_criteria: "Payment squads maintaining custom PySpark ETL clusters."
+      escalation_owner: "Ledger & Accounting Platform Squad Lead"
+
+# ------------------------------------------------------------------------------
+# 3. SQUAD TOPOLOGIES & EXPLICIT BOUNDARIES
+# ------------------------------------------------------------------------------
+squads:
+  - id: "sq-checkout"
+    name: "Checkout Experience Squad"
+    topology_type: "Stream-Aligned"
+    single_threaded_owner: "Sarah Jenkins (Staff PM) / Liam Chen (Tech Lead)"
+    primary_domain: "Client SDKs, Hosted Fields, Adaptive UI, Cart Session Orchestration"
+    owned_services:
+      - "svc-checkout-web-sdk"
+      - "svc-cart-orchestrator-api"
+      - "svc-localization-rules"
+    boundary_constraints:
+      can_write:
+        - "cart_session_db"
+        - "checkout_telemetry_stream"
+      read_only_access:
+        - "payment_methods_catalog"
+        - "tokenized_vault_metadata"
+      strictly_forbidden:
+        - "Raw PCI Cardholder Data (PAN/CVV)"
+        - "Direct database access to Ledger entries"
+
+  - id: "sq-processing"
+    name: "Payment Processing Squad"
+    topology_type: "Platform Core"
+    single_threaded_owner: "Dmitri Kozlov (Principal TPM) / Alex Rivera (Staff Architect)"
+    primary_domain: "Payment Gateway Routing, PSP Smart Switching, Card Tokenization Vault"
+    owned_services:
+      - "svc-payment-router-engine"
+      - "svc-token-vault-pci-tier1"
+      - "svc-psp-adapter-hub"
+    boundary_constraints:
+      can_write:
+        - "transaction_state_store"
+        - "pci_vault_secure_enclave"
+      read_only_access:
+        - "fraud_decision_cache"
+        - "tenant_config_store"
+      strictly_forbidden:
+        - "Direct user session cookie manipulation"
+        - "Ledger balance mutating write transactions"
+
+  - id: "sq-ledger"
+    name: "Ledger & Accounting Platform Squad"
+    topology_type: "Platform Core"
+    single_threaded_owner: "Amina Al-Mansoor (Senior TPM) / Kevin Park (Principal Eng)"
+    primary_domain: "Immutable Double-Entry Ledger, Multi-Currency FX Settlement, Payout Engine"
+    owned_services:
+      - "svc-immutable-ledger-core"
+      - "svc-fx-settlement-pipeline"
+      - "svc-reconciliation-stream-worker"
+    boundary_constraints:
+      can_write:
+        - "immutable_journal_entries"
+        - "payout_batch_queue"
+      read_only_access:
+        - "transaction_state_store"
+        - "bank_clearing_events"
+      strictly_forbidden:
+        - "Direct client-facing synchronous RPC endpoints"
+        - "Live credit card authorization handling"
+
+  - id: "sq-fraud"
+    name: "Fraud, Risk & Compliance Squad"
+    topology_type: "Enabling / Subsystem"
+    single_threaded_owner: "Maya Lin (Senior TPM) / Carlos Ortiz (Staff ML Eng)"
+    primary_domain: "Real-time ML Risk Scoring, 3DS 2.3 Authentication, Sanctions & AML Screening"
+    owned_services:
+      - "svc-risk-decision-engine"
+      - "svc-3ds-challenge-gateway"
+      - "svc-aml-sanctions-filter"
+    boundary_constraints:
+      can_write:
+        - "fraud_evaluation_logs"
+        - "blocklist_dynamodb_cluster"
+      read_only_access:
+        - "checkout_telemetry_stream"
+        - "transaction_state_store"
+      strictly_forbidden:
+        - "Modifying payment authorization state directly (must return score via gRPC contract)"
+
+  - id: "sq-identity"
+    name: "Identity & Merchant Platform Squad"
+    topology_type: "Platform Core"
+    single_threaded_owner: "Tariq Malik (Staff PM) / Chloe Bennett (Senior Staff Eng)"
+    primary_domain: "Tenant Onboarding, Merchant API Keys, IAM Role-Based Access, Webhook Dispatcher"
+    owned_services:
+      - "svc-merchant-iam-api"
+      - "svc-api-key-auth-middleware"
+      - "svc-webhook-dispatcher-v2"
+    boundary_constraints:
+      can_write:
+        - "tenant_credential_store"
+        - "webhook_delivery_queue"
+      read_only_access:
+        - "transaction_state_store"
+      strictly_forbidden:
+        - "Payment transaction routing or fee calculations"
+
+# ------------------------------------------------------------------------------
+# 4. SQUAD INTERFACE AGREEMENTS (SIA) & CONTRACT MATRIX
+# ------------------------------------------------------------------------------
+interface_agreements:
+  - contract_id: "SIA-01"
+    provider_squad: "sq-processing"
+    consumer_squad: "sq-checkout"
+    interface_type: "gRPC & Async Event Stream"
+    endpoint_or_topic: "payments.v2.PaymentAuthorizeService / payment.authorized.v2"
+    sla:
+      latency_p99: "< 120ms"
+      availability: "99.995%"
+      fallback_protocol: "Stale token degradation & automated retry on secondary PSP"
+    contract_schema_repo: "github.com/enterprise/payment-contracts/proto/v2/payment_auth.proto"
+    breaking_change_sla_notice: "30 calendar days with automated dual-run canary"
+
+  - contract_id: "SIA-02"
+    provider_squad: "sq-fraud"
+    consumer_squad: "sq-processing"
+    interface_type: "Synchronous gRPC"
+    endpoint_or_topic: "risk.v1.RiskScoringService/EvaluateRisk"
+    sla:
+      latency_p99: "< 25ms"
+      availability: "99.999%"
+      fallback_protocol: "Rule-based static fallback score when ML cluster degrades"
+    contract_schema_repo: "github.com/enterprise/payment-contracts/proto/v1/risk_eval.proto"
+    breaking_change_sla_notice: "14 calendar days"
+
+  - contract_id: "SIA-03"
+    provider_squad: "sq-processing"
+    consumer_squad: "sq-ledger"
+    interface_type: "Kafka Partitioned Event Stream (Exactly-Once Semantics)"
+    endpoint_or_topic: "events.payments.cleared.v2 (Kafka)"
+    sla:
+      throughput_capacity: "High Throughput Partitioning"
+      delivery_guarantee: "Exactly-once with transactional producer ID"
+      fallback_protocol: "Dead-Letter Queue with automated 15-minute replay monitor"
+    contract_schema_repo: "github.com/enterprise/payment-contracts/avro/v2/payment_cleared.avsc"
+    breaking_change_sla_notice: "45 calendar days"
+
+  - contract_id: "SIA-04"
+    provider_squad: "sq-identity"
+    consumer_squad: "sq-checkout"
+    interface_type: "Edge Cached GraphQL & JWT Public Key Set (JWKS)"
+    endpoint_or_topic: "https://auth.api.giraffe.io/.well-known/jwks.json"
+    sla:
+      latency_p99: "< 5ms (Cloudflare Edge Cache)"
+      availability: "99.999%"
+      fallback_protocol: "Local in-memory public key cache TTL 24h"
+    contract_schema_repo: "github.com/enterprise/payment-contracts/schema/jwks.json"
+    breaking_change_sla_notice: "60 calendar days"
+
+# ------------------------------------------------------------------------------
+# 5. GOVERNANCE CADENCE & ESCALATION PATHS
+# ------------------------------------------------------------------------------
+governance:
+  sync_cadence:
+    cross_squad_tpm_sync: "Twice weekly (Tue / Thu 09:30 UTC, 25 mins async-first)"
+    architecture_review_board: "Weekly (Wed 15:00 UTC)"
+    executive_sponsors_checkpoint: "Bi-weekly (Alt Mon 16:00 UTC, 30 mins 1-page memo)"
+  
+  escalation_matrix:
+    level_1:
+      trigger: "Squad dependency delayed by > 3 working days"
+      resolver: "Lead Technical Product Manager"
+      action: "Execute SIA fallback protocol or descope non-blocking attributes"
+    level_2:
+      trigger: "Unresolved boundary dispute / duplicate service RFC collision"
+      resolver: "Principal Architect + TPM Lead"
+      action: "Binding Architecture Decision Record (ADR) issued within 48 hours"
+    level_3:
+      trigger: "Unbudgeted scope addition or Sponsor Non-Goal challenge"
+      resolver: "Executive Sponsors (Dr. Rostova & Marcus Vance)"
+      action: "Formal Executive Exception Review (EER) or rejection"

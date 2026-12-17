@@ -1,0 +1,506 @@
+{
+  "program": {
+    "id": "PRG-2026-GIRAFFE-01",
+    "name": "Giraffe Program: Global Payment & Billing Platform",
+    "tagline": "Next-Gen Multi-Tenant Ledger, Routing Engine & Stream-Aligned Checkout Platform",
+    "classification": "Tier-1 Core Architecture",
+    "status": "In Execution",
+    "health": "Green",
+    "quarter": "Q1 - Q4 2026",
+    "lead_tpm": {
+      "name": "Senior Technical Product Manager",
+      "role": "Principal Program Architect & TPM Lead",
+      "focus": "Cross-Squad Topology, Interface Contracts & Zero-Drift Governance"
+    },
+    "sponsors": [
+      {
+        "name": "Dr. Elena Rostova",
+        "title": "SVP, Global Core Engineering",
+        "domain": "Platform Reliability & Infrastructure Budget",
+        "avatar": "ER"
+      },
+      {
+        "name": "Marcus Vance",
+        "title": "VP Product & Chief Commercial Officer",
+        "domain": "Merchant Experience & Multi-Market Expansion",
+        "avatar": "MV"
+      }
+    ],
+    "metrics": [
+      {
+        "label": "Deployment Independence",
+        "target": "Autonomous Squad Releases",
+        "baseline": "Coupled Release Trains",
+        "current": "Independent Cadence",
+        "progress": 100
+      },
+      {
+        "label": "Cross-Squad Dependencies",
+        "target": "SLA-Backed Interface Contracts",
+        "baseline": "Informal Verbal Agreements",
+        "current": "Contract Driven",
+        "progress": 100
+      },
+      {
+        "label": "Database Write Ownership",
+        "target": "Strict Single-Writer Isolation",
+        "baseline": "Shared Database Access",
+        "current": "Fully Isolated",
+        "progress": 100
+      },
+      {
+        "label": "Scope Management",
+        "target": "Enforced Non-Goal Guardrails",
+        "baseline": "Unchecked Scope Creep",
+        "current": "Active Guardrails",
+        "progress": 100
+      }
+    ],
+    "dimensions": [
+      {
+        "label": "Deployment Independence",
+        "target": "Autonomous Squad Releases",
+        "from": "Coupled Release Trains & Lock-ins",
+        "color": "cyan"
+      },
+      {
+        "label": "Cross-Squad Dependencies",
+        "target": "SLA-Backed Interface Contracts",
+        "from": "Informal Verbal Agreements",
+        "color": "purple"
+      },
+      {
+        "label": "Database Write Ownership",
+        "target": "Strict Single-Writer Isolation",
+        "from": "Overlapping Shared DB Access",
+        "color": "pink"
+      },
+      {
+        "label": "Scope Management",
+        "target": "Enforced Non-Goal Guardrails",
+        "from": "Unchecked Scope Creep",
+        "color": "emerald"
+      }
+    ],
+    "vision_statement": "To architect and execute a modular, multi-tenant global payment infrastructure where stream squads integrate self-service payment features without blocking on core platform releases or creating ledger reconciliation drift.",
+    "problem_statement": "Legacy payment systems suffered from intertwined checkout UI state, duplicate microservices, and uncoordinated release locks. Teams experienced frequent boundary collisions and multi-week dependency stalls during international market expansions."
+  },
+  "squads": [
+    {
+      "id": "sq-checkout",
+      "name": "Checkout Experience Squad",
+      "topology_type": "Stream-Aligned",
+      "color": "#0284c7",
+      "lead": "Sarah Jenkins (Staff PM)",
+      "tech_lead": "Liam Chen (Staff Eng)",
+      "engineers_count": 8,
+      "domain_summary": "Client Web/Mobile SDKs, Hosted Fields, Cart Orchestration & UI Localization",
+      "owned_services": [
+        "svc-checkout-web-sdk",
+        "svc-cart-orchestrator-api",
+        "svc-dynamic-checkout-ui"
+      ],
+      "write_stores": [
+        "cart_session_redis_cluster",
+        "checkout_telemetry_stream"
+      ],
+      "read_stores": [
+        "payment_methods_catalog",
+        "tokenized_vault_metadata"
+      ],
+      "forbidden_boundaries": [
+        "Raw PCI Cardholder Data (PAN/CVV storage)",
+        "Direct Ledger Journal DB Mutations",
+        "Direct Bank Routing Configuration"
+      ],
+      "deliverables": [
+        { "name": "Modular Hosted Fields Component", "status": "Completed" },
+        { "name": "Dynamic 1-Click Express Checkout Engine", "status": "In Progress" },
+        { "name": "Sub-50ms Cart State Cache Layer", "status": "Planned" }
+      ],
+      "coordinates": { "x": 120, "y": 80 }
+    },
+    {
+      "id": "sq-processing",
+      "name": "Payment Processing Squad",
+      "topology_type": "Platform Core",
+      "color": "#7c3aed",
+      "lead": "Dmitri Kozlov (Principal TPM)",
+      "tech_lead": "Alex Rivera (Staff Architect)",
+      "engineers_count": 11,
+      "domain_summary": "Intelligent Gateway Routing, PSP Smart Switching, PCI Tier-1 Enclave Vault",
+      "owned_services": [
+        "svc-payment-router-engine",
+        "svc-token-vault-pci-tier1",
+        "svc-psp-adapter-hub",
+        "svc-retry-scheduler"
+      ],
+      "write_stores": [
+        "transaction_state_dynamo",
+        "pci_secure_enclave_vault"
+      ],
+      "read_stores": [
+        "fraud_decision_cache",
+        "tenant_routing_rules_db"
+      ],
+      "forbidden_boundaries": [
+        "Direct User Session Cookie Manipulation",
+        "Ledger Double-Entry Balance Mutating Writes",
+        "Merchant Tier Contract Invoicing"
+      ],
+      "deliverables": [
+        { "name": "Multi-PSP Dynamic Cost Optimizer", "status": "Completed" },
+        { "name": "Zero-Downtime Token Vault Enclave (AES-256-GCM)", "status": "In Progress" },
+        { "name": "Global Idempotency Layer", "status": "In Progress" }
+      ],
+      "coordinates": { "x": 420, "y": 80 }
+    },
+    {
+      "id": "sq-ledger",
+      "name": "Ledger & Accounting Platform Squad",
+      "topology_type": "Platform Core",
+      "color": "#db2777",
+      "lead": "Amina Al-Mansoor (Senior TPM)",
+      "tech_lead": "Kevin Park (Principal Eng)",
+      "engineers_count": 9,
+      "domain_summary": "Immutable Double-Entry Ledger, Multi-Currency FX Settlement & Real-time Reconciliation",
+      "owned_services": [
+        "svc-immutable-ledger-core",
+        "svc-fx-settlement-engine",
+        "svc-reconciliation-stream-worker",
+        "svc-merchant-payout-orchestrator"
+      ],
+      "write_stores": [
+        "immutable_journal_postgres_cluster",
+        "payout_clearing_queue"
+      ],
+      "read_stores": [
+        "cleared_payment_events_stream",
+        "fx_rate_ticker_cache"
+      ],
+      "forbidden_boundaries": [
+        "Synchronous Client-Facing Checkout RPC APIs",
+        "Live Card Authorization Token Handling",
+        "Merchant UI Profile Settings"
+      ],
+      "deliverables": [
+        { "name": "Distributed Double-Entry Journal Engine", "status": "Completed" },
+        { "name": "Real-time Multi-Currency Settlement Matrix", "status": "In Progress" },
+        { "name": "Automated Chargeback Balancing Worker", "status": "Planned" }
+      ],
+      "coordinates": { "x": 720, "y": 80 }
+    },
+    {
+      "id": "sq-fraud",
+      "name": "Fraud, Risk & Compliance Squad",
+      "topology_type": "Enabling / Subsystem",
+      "color": "#059669",
+      "lead": "Maya Lin (Senior TPM)",
+      "tech_lead": "Carlos Ortiz (Staff ML Eng)",
+      "engineers_count": 7,
+      "domain_summary": "Real-time ML Risk Scoring, 3DS Step-Up Challenge & Global AML/Sanctions",
+      "owned_services": [
+        "svc-ml-risk-decision-engine",
+        "svc-3ds-challenge-gateway",
+        "svc-sanctions-aml-screener"
+      ],
+      "write_stores": [
+        "risk_evaluation_audit_log",
+        "global_reputation_dynamo"
+      ],
+      "read_stores": [
+        "checkout_telemetry_stream",
+        "transaction_state_dynamo"
+      ],
+      "forbidden_boundaries": [
+        "Modifying Transaction State Directly (Must Return Score via gRPC)",
+        "Triggering Financial Settlement",
+        "Direct Storage of Unhashed Raw PII"
+      ],
+      "deliverables": [
+        { "name": "Low-Latency ML Risk Classifier", "status": "Completed" },
+        { "name": "Frictionless 3DS Biometric Engine", "status": "In Progress" },
+        { "name": "Global AML Detection Pipeline", "status": "Planned" }
+      ],
+      "coordinates": { "x": 270, "y": 300 }
+    },
+    {
+      "id": "sq-identity",
+      "name": "Identity & Merchant Platform Squad",
+      "topology_type": "Platform Core",
+      "color": "#d97706",
+      "lead": "Tariq Malik (Staff PM)",
+      "tech_lead": "Chloe Bennett (Senior Staff Eng)",
+      "engineers_count": 6,
+      "domain_summary": "Tenant Provisioning, Merchant API Keys, IAM RBAC & High-Throughput Webhook Engine",
+      "owned_services": [
+        "svc-merchant-iam-api",
+        "svc-api-key-auth-middleware",
+        "svc-webhook-dispatcher-v2"
+      ],
+      "write_stores": [
+        "tenant_credentials_vault",
+        "webhook_delivery_event_queue"
+      ],
+      "read_stores": [
+        "tenant_audit_trail_store"
+      ],
+      "forbidden_boundaries": [
+        "Payment Authorization Routing",
+        "Fee Calculations and Ledger Mutations",
+        "Direct Fraud Risk Threshold Tuning"
+      ],
+      "deliverables": [
+        { "name": "Edge-Cached JWKS Authentication Layer", "status": "Completed" },
+        { "name": "High-Throughput Webhook Fanout Engine", "status": "In Progress" },
+        { "name": "Zero-Trust Merchant Sub-Account RBAC", "status": "Planned" }
+      ],
+      "coordinates": { "x": 580, "y": 300 }
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "SIA-01",
+      "from": "sq-checkout",
+      "to": "sq-processing",
+      "name": "Payment Authorization RPC",
+      "protocol": "gRPC / Protobuf",
+      "endpoint": "payments.v2.PaymentAuthorizeService/Authorize",
+      "slo_latency": "Sub-120ms (p99)",
+      "slo_availability": "99.995%",
+      "traffic_vol": "Standard Peak Load",
+      "status": "Healthy",
+      "change_notice_days": "30 days notice",
+      "schema_ref": "proto/v2/payment_auth.proto"
+    },
+    {
+      "id": "SIA-02",
+      "from": "sq-processing",
+      "to": "sq-fraud",
+      "name": "Synchronous Risk Scoring",
+      "protocol": "gRPC (Multiplexed)",
+      "endpoint": "risk.v1.RiskScoringService/EvaluateRisk",
+      "slo_latency": "Sub-25ms (p99)",
+      "slo_availability": "99.999%",
+      "traffic_vol": "Low Latency Sync",
+      "status": "Healthy",
+      "change_notice_days": "14 days notice",
+      "schema_ref": "proto/v1/risk_eval.proto"
+    },
+    {
+      "id": "SIA-03",
+      "from": "sq-processing",
+      "to": "sq-ledger",
+      "name": "Cleared Payment Event Stream",
+      "protocol": "Kafka Event Topic",
+      "endpoint": "events.payments.cleared.v2 (Exactly-Once)",
+      "slo_latency": "Near-Realtime Stream",
+      "slo_availability": "99.999%",
+      "traffic_vol": "Event-Driven Stream",
+      "status": "Healthy",
+      "change_notice_days": "45 days notice",
+      "schema_ref": "avro/v2/payment_cleared.avsc"
+    },
+    {
+      "id": "SIA-04",
+      "from": "sq-checkout",
+      "to": "sq-identity",
+      "name": "Merchant Auth Key Verification",
+      "protocol": "Edge GraphQL / JWKS",
+      "endpoint": "https://auth.giraffe.io/.well-known/jwks.json",
+      "slo_latency": "Sub-5ms (Edge Cached)",
+      "slo_availability": "99.999%",
+      "traffic_vol": "Edge Cached Auth",
+      "status": "Healthy",
+      "change_notice_days": "60 days notice",
+      "schema_ref": "schema/jwks.json"
+    },
+    {
+      "id": "SIA-05",
+      "from": "sq-ledger",
+      "to": "sq-identity",
+      "name": "Settlement & Payout Notification",
+      "protocol": "Kafka Event Topic",
+      "endpoint": "events.ledger.settlement_completed.v1",
+      "slo_latency": "Async Batch Worker",
+      "slo_availability": "99.99%",
+      "traffic_vol": "Batch Payout Events",
+      "status": "Healthy",
+      "change_notice_days": "30 days notice",
+      "schema_ref": "avro/v1/settlement_completed.avsc"
+    },
+    {
+      "id": "SIA-06",
+      "from": "sq-fraud",
+      "to": "sq-checkout",
+      "name": "3DS Step-Up Challenge Handshake",
+      "protocol": "HTTPS Webhook / SDK Protocol",
+      "endpoint": "https://risk.giraffe.io/v1/3ds/challenge",
+      "slo_latency": "Sub-80ms (p99)",
+      "slo_availability": "99.99%",
+      "traffic_vol": "Interactive Auth",
+      "status": "Healthy",
+      "change_notice_days": "30 days notice",
+      "schema_ref": "openapi/v1/challenge_3ds.yaml"
+    }
+  ],
+  "non_goals": [
+    {
+      "id": "NG-01",
+      "title": "Direct Crypto & Blockchain Settlement",
+      "category": "Regulatory & Scope Boundary",
+      "description": "Building native blockchain node listeners, gas fee estimators, or crypto wallet custody mechanisms.",
+      "rationale": "High regulatory volatility and out of core mission. The platform focuses strictly on enterprise multi-currency card and local payment rails.",
+      "rejection_rule": "Immediate rejection on any RFC or PR involving Web3 RPC nodes or smart contract settlement.",
+      "owner": "Payment Processing Squad"
+    },
+    {
+      "id": "NG-02",
+      "title": "In-House Physical POS Hardware Firmware",
+      "category": "Hardware & Embedded Systems",
+      "description": "Writing embedded device drivers, flashing microcode, or building bespoke physical card machine firmware.",
+      "rationale": "Hardware logistics require dedicated physical supply chain operations. Platform scope is strictly cloud APIs and virtual terminal abstraction.",
+      "rejection_rule": "Immediate rejection of embedded C/C++ hardware firmware sub-projects.",
+      "owner": "Checkout Experience Squad"
+    },
+    {
+      "id": "NG-03",
+      "title": "B2B Credit Underwriting & Direct Lending",
+      "category": "Financial Risk & Balance Sheet",
+      "description": "Originating merchant loans, balance sheet credit lines, or debt recovery management.",
+      "rationale": "Requires balance sheet capital allocation. Handled entirely via third-party certified banking partner integrations.",
+      "rejection_rule": "Prohibition of loan underwriting data entities in core ledger schema.",
+      "owner": "Fraud & Risk Squad"
+    },
+    {
+      "id": "NG-04",
+      "title": "Universal Company Big-Data Lake Migration",
+      "category": "Data Engineering Infrastructure",
+      "description": "Migrating company-wide data warehouses, marketing lakes, or non-payment reporting pipelines.",
+      "rationale": "Payment squads publish immutable Kafka streams. Downstream enterprise data transformation is owned by central Data Engineering.",
+      "rejection_rule": "Rejection of squad commitments to build cross-departmental Spark ETL pipelines.",
+      "owner": "Ledger & Accounting Squad"
+    }
+  ],
+  "simulator_scenarios": [
+    {
+      "id": "SC-01",
+      "title": "Add In-House Crypto & Stablecoin Settlement",
+      "initiator": "Strategic Business Development Lead",
+      "description": "Proposal to introduce Bitcoin & USDC settlement directly into core payment routing and accounting journal.",
+      "expected_outcome": "REJECTED (Non-Goal Violation)",
+      "violates_non_goal": "NG-01",
+      "severity": "CRITICAL",
+      "impact": {
+        "schedule_delay": "High Risk of Multi-Month Project Stall",
+        "affected_squads": ["sq-processing", "sq-ledger"],
+        "compliance_risk": "Severe (Requires specialized regulatory licensure & custody protocols)",
+        "tpm_verdict": "Blocked under Program Charter Non-Goal NG-01. Deflected to external licensed custodial partner evaluation on the next fiscal cycle."
+      }
+    },
+    {
+      "id": "SC-02",
+      "title": "Direct Database Coupling for Instant Cart Sync",
+      "initiator": "Checkout Experience Tech Lead",
+      "description": "Proposing checkout SDK directly read/writes the immutable Ledger journal database to speed up receipt rendering.",
+      "expected_outcome": "REJECTED (Domain Boundary Violation)",
+      "violates_non_goal": null,
+      "severity": "CRITICAL",
+      "impact": {
+        "schedule_delay": "High Architectural Debt & Deadlocks",
+        "affected_squads": ["sq-checkout", "sq-ledger"],
+        "compliance_risk": "Severe (Breaches SOX Audit Separation of Concerns & PCI Scope)",
+        "tpm_verdict": "Violates Squad C Ledger write isolation. Checkout must consume SIA-05 settlement events or cached view API."
+      }
+    },
+    {
+      "id": "SC-03",
+      "title": "Introduce Buy-Now-Pay-Later (BNPL) Adapter via Hub",
+      "initiator": "Commercial Product Director",
+      "description": "Integrate Klarna & Affirm via the existing Pluggable PSP Adapter Hub with standard SIA-01 payload schema.",
+      "expected_outcome": "APPROVED (Compliant Extension)",
+      "violates_non_goal": null,
+      "severity": "LOW",
+      "impact": {
+        "schedule_delay": "Minimal / Within Normal Sprint Cadence",
+        "affected_squads": ["sq-processing", "sq-checkout"],
+        "compliance_risk": "None (Follows existing SIA-01 gRPC contract and tokenization vault)",
+        "tpm_verdict": "Approved. Fits clean squad boundaries within Payment Processing Squad without altering immutable ledger schemas."
+      }
+    },
+    {
+      "id": "SC-04",
+      "title": "Custom Embedded POS Firmware for Smart Retail",
+      "initiator": "Omnichannel Retail Partner Lead",
+      "description": "Requesting Payment squad engineers build bespoke Linux kernel drivers for custom physical Android payment terminals.",
+      "expected_outcome": "REJECTED (Non-Goal Violation)",
+      "violates_non_goal": "NG-02",
+      "severity": "HIGH",
+      "impact": {
+        "schedule_delay": "Severe Derailment of Cloud Platform Roadmap",
+        "affected_squads": ["sq-checkout", "sq-processing"],
+        "compliance_risk": "High (Requires dedicated physical hardware lab certification)",
+        "tpm_verdict": "Blocked under Non-Goal NG-02. Omnichannel partner must connect via standard cloud Virtual Terminal API."
+      }
+    },
+    {
+      "id": "SC-05",
+      "title": "Frictionless Biometric 3DS Risk Upgrade",
+      "initiator": "Fraud & Risk Staff ML Architect",
+      "description": "Upgrading SIA-02 gRPC scoring interface to support biometric behavioral telemetry without blocking checkout flow.",
+      "expected_outcome": "APPROVED (Within Enabling Squad Scope)",
+      "violates_non_goal": null,
+      "severity": "LOW",
+      "impact": {
+        "schedule_delay": "Zero Schedule Impact",
+        "affected_squads": ["sq-fraud", "sq-processing"],
+        "compliance_risk": "Positive (Decreases chargeback liability and improves auth rates)",
+        "tpm_verdict": "Approved. Complies with 14-day SIA change notice and maintains low-latency SLA."
+      }
+    }
+  ],
+  "raci_matrix": {
+    "deliverables": [
+      {
+        "name": "Global PCI Enclave Token Vault",
+        "daci_d": "Dmitri Kozlov (sq-processing)",
+        "daci_a": "Dr. Elena Rostova (Sponsor)",
+        "daci_c": "Alex Rivera, Liam Chen, Maya Lin",
+        "daci_i": "All Engineering & Security Leads",
+        "status": "In Execution"
+      },
+      {
+        "name": "Immutable Double-Entry Ledger Schema",
+        "daci_d": "Amina Al-Mansoor (sq-ledger)",
+        "daci_a": "Dr. Elena Rostova + Lead TPM",
+        "daci_c": "Kevin Park, Finance Audit Team",
+        "daci_i": "Merchant Operations & Executive Committee",
+        "status": "Completed"
+      },
+      {
+        "name": "Multi-PSP Dynamic Router & Failover",
+        "daci_d": "Alex Rivera (sq-processing)",
+        "daci_a": "Lead Technical Product Manager",
+        "daci_c": "Liam Chen, Tariq Malik",
+        "daci_i": "Global Merchant Support",
+        "status": "In Execution"
+      },
+      {
+        "name": "Self-Service Checkout Web/Mobile SDK",
+        "daci_d": "Sarah Jenkins (sq-checkout)",
+        "daci_a": "Marcus Vance (Commercial Sponsor)",
+        "daci_c": "Liam Chen, Developer Relations",
+        "daci_i": "All Merchant Integration Partners",
+        "status": "In Execution"
+      },
+      {
+        "name": "Low-Latency Real-Time ML Fraud Scorer",
+        "daci_d": "Maya Lin (sq-fraud)",
+        "daci_a": "Lead Technical Product Manager",
+        "daci_c": "Carlos Ortiz, Dmitri Kozlov",
+        "daci_i": "Risk & Compliance Committee",
+        "status": "Completed"
+      }
+    ]
+  }
+}
