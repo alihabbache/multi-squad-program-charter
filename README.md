@@ -124,10 +124,14 @@ python3 scripts/validate_charter.py --data data/global_payment_modernization.jso
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/your-username/multi-squad-program-charter.git
+   git clone https://github.com/alihabbache/multi-squad-program-charter.git
    cd multi-squad-program-charter
    ```
-2. **Open the Visual Hub:**
+2. **Run Governance Checks:**
+   ```bash
+   python3 scripts/validate_charter.py
+   ```
+3. **Open the Visual Hub:**
    * Double-click [`index.html`](index.html) in your file browser or run:
    ```bash
    open index.html
