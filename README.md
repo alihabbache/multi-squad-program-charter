@@ -1,10 +1,11 @@
 # Multi-Squad Program Charter & Topology OS
 > **Charter-as-Code (CaC), Boundary Topology Engine & Scope Creep Simulator for High-Scale Technical Initiatives.**
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-2563eb?style=for-the-badge&logo=github&logoColor=white)](https://alihabbache.github.io/multi-squad-program-charter/)
 [![Governance Validator](https://img.shields.io/badge/Governance-Validated-059669?style=for-the-badge&logo=githubactions&logoColor=white)](scripts/validate_charter.py)
 [![Architecture Tier](https://img.shields.io/badge/Architecture-Tier--1%20Core-0284c7?style=for-the-badge)](charter-spec/master_charter_template.yaml)
-[![Team Topologies](https://img.shields.io/badge/Topologies-Stream%20%7C%20Platform%20%7C%20Enabling-7c3aed?style=for-the-badge)](index.html)
-[![UI Theme](https://img.shields.io/badge/Design-Modern%20Light%20%26%20Dark-d97706?style=for-the-badge)](index.html)
+[![Team Topologies](https://img.shields.io/badge/Topologies-Stream%20%7C%20Platform%20%7C%20Enabling-7c3aed?style=for-the-badge)](https://alihabbache.github.io/multi-squad-program-charter/)
+[![UI Theme](https://img.shields.io/badge/Design-Modern%20Light%20%26%20Dark-d97706?style=for-the-badge)](https://alihabbache.github.io/multi-squad-program-charter/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-64748b?style=for-the-badge)](LICENSE)
 
 ---
